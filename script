@@ -1,0 +1,15 @@
+local npc = script.Parent
+local humanoid = npc:WaitForChild("Humanoid")
+
+local function followPlayer()
+    local player = game.Players:GetPlayers()[1]
+    if player and player.Character then
+        local charPos = player.Character.HumanoidRootPart.Position
+        humanoid:MoveTo(charPos + Vector3.new(2, 0, 2))
+    end
+end
+
+while true do
+    followPlayer()
+    wait(1)
+end
